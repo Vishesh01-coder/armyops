@@ -1,0 +1,213 @@
+/* AntiGravity - Minimal CSS Utility Set for Army Theme */
+
+:root {
+  --army-green: #4B5320;
+  --tactical-black: #1A1A1A;
+  --tactical-black-rgb: 26, 26, 26;
+  --desert-sand: #C2B280;
+  --stinger-yellow: #FFCC00; /* For alerts/highlights */
+  --camo-text: #E0E0E0;
+  --night-vision: #0f4d0f; /* Night vision green */
+  --font-utility: 'Courier New', monospace;
+  --border-radius-dossier: 0;
+  --transition-speed: 0.3s;
+}
+
+[data-theme='camo'] {
+    /* Camo Mode variables */
+    --tactical-black: #2b301a;
+    --camo-text: #dcdccc;
+}
+
+[data-theme='night-vision'] {
+    /* Night Vision Mode */
+    --tactical-black: #000;
+    --camo-text: #0f0;
+    --army-green: #003300;
+    --desert-sand: #00ff00;
+}
+
+body {
+  background: var(--tactical-black);
+  color: var(--camo-text);
+  font-family: var(--font-utility);
+  padding: 0;
+  margin: 0;
+  transition: background var(--transition-speed), color var(--transition-speed);
+}
+
+/* Typography & Base */
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Utilities */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-gap-4 {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.flex-gap-6 {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.p-4 { padding: 1rem; }
+.mt-10 { margin-top: 2.5rem; }
+.mt-4 { margin-top: 1rem; }
+
+.text-center { text-align: center; }
+.w-32 { width: 8rem; }
+.h-32 { height: 8rem; }
+.w-full { width: 100%; }
+
+/* Borders & Colors */
+.border-dashed { border: 2px dashed var(--desert-sand); }
+.border-sand { border: 2px solid var(--desert-sand); }
+.border-bottom-sand { border-bottom: 2px solid var(--desert-sand); }
+.bg-tactical { background-color: var(--tactical-black); }
+.text-tactical { color: var(--tactical-black); }
+
+/* Components */
+.nav-link {
+    color: var(--camo-text);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    transition: all var(--transition-speed);
+}
+
+.nav-link:hover {
+    border-color: var(--desert-sand);
+    background-color: rgba(194, 178, 128, 0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+}
+
+/* Dossier Card Style */
+.dossier-container {
+    border-left: 5px solid var(--army-green);
+    background-color: #222;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.dossier-container::before {
+    content: "TOP SECRET // EYES ONLY";
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--stinger-yellow);
+    color: #000;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transform: rotate(2deg);
+}
+
+.field-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--desert-sand);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.field-report {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--army-green);
+    color: var(--camo-text);
+    padding: 10px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.grid-social {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 200px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--camo-text);
+    color: var(--camo-text);
+    text-decoration: none;
+    padding: 10px;
+    transition: all 0.2s;
+}
+
+.social-icon:hover {
+    background: var(--army-green);
+    color: #fff;
+    border-color: var(--army-green);
+    box-shadow: 0 0 10px var(--army-green);
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px; /* Reduced wait width */
+  height: 20px; /* Reduced wait height */
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--army-green);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}

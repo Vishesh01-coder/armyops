@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Worriers HQ</title>
+    <link rel="stylesheet" href="antigravity.css">
+</head>
+<body>
+
+    <nav class="flex-between p-4 border-bottom-sand">
+        <div class="logo font-bold">WEB WORRIERS HQ</div>
+        <ul class="flex-gap-4">
+            <li><a href="#" class="nav-link">Home</a></li>
+            <li><a href="#" class="nav-link">About</a></li>
+            <li><a href="#" class="nav-link">Login</a></li>
+            <li>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container mt-10">
+        <div class="dossier-container">
+            <div class="id-card flex-gap-6">
+                <div class="photo-frame border-sand">
+                    <img src="soldier-placeholder.jpg" alt="Profile" class="w-32 h-32 object-cover">
+                </div>
+                <div class="profile-details">
+                    <h1 id="welcome-msg" class="glitch-text">Welcome, Soldier</h1>
+                    <p class="rank-text">Role: Front-end Recon</p>
+                    
+                    <div class="bio-section mt-4">
+                        <label for="bio-text" class="field-label">Field Report / Bio:</label>
+                        <textarea id="bio-text" class="field-report" rows="4">Ready for deployment.</textarea>
+                    </div>
+
+                    <div class="social-links mt-4 grid-social">
+                        <a href="#" class="social-icon" data-platform="linkedin">LI</a>
+                        <a href="#" class="social-icon" data-platform="x">X</a>
+                        <a href="#" class="social-icon" data-platform="github">GH</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
